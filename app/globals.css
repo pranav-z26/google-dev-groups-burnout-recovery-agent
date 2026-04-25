@@ -323,26 +323,103 @@ input[type="range"]::-webkit-slider-thumb:hover {
   transform: translateX(24px);
 }
 
-/* Recovery Timeline */
+/* ─── Recovery Timeline (Premium) ─── */
+
+/* Container shimmer border on hover */
+.timeline-container {
+  position: relative;
+  transition: box-shadow 0.4s ease;
+}
+
+.timeline-container:hover {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.08),
+    0 8px 40px rgba(99, 102, 241, 0.06);
+}
+
+/* Header subtle gradient glow */
+.timeline-header {
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-header-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.04) 0%,
+    rgba(139, 92, 246, 0.02) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Timeline block */
 .timeline-block {
   position: relative;
 }
 
+/* Connector line glow */
+.timeline-connector {
+  border-radius: 2px;
+  transition: opacity 0.3s ease;
+}
+
+.timeline-block:hover .timeline-connector {
+  opacity: 0.8;
+}
+
+/* Action card */
 .timeline-action-card {
   position: relative;
 }
 
-.timeline-action-card::before {
-  content: "";
+/* Horizontal tick from connector line to card */
+.timeline-tick {
   position: absolute;
-  left: -21px;
+  left: -29px;
   top: 50%;
-  width: 8px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transform: translateY(-50%);
+  transition: background 0.3s ease;
 }
 
-/* Additional stagger delays for timeline */
+.timeline-action-card:hover .timeline-tick {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04));
+}
+
+/* Pulse animation for live indicator */
+@keyframes timeline-pulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.15);
+  }
+}
+
+.animate-timeline-pulse {
+  animation: timeline-pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+}
+
+/* Data factor tag hover lift */
+.data-factor-tag {
+  transform: translateY(0);
+}
+
+.data-factor-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Additional stagger delays */
 .stagger-6 { animation-delay: 0.6s; }
 .stagger-7 { animation-delay: 0.7s; }
 .stagger-8 { animation-delay: 0.8s; }
